@@ -1,0 +1,27 @@
+To accommodate the backup agent tool's specifications, the system admin team at xFusionCorp Industries requires the creation of a user with a non-interactive shell. Here's your task:
+
+
+
+Create a user named kareem with a non-interactive shell on App Server 3.
+
+Note: You can find the infrastructure details by clicking on the Details of all Users and Servers button on the top-right section of the page.
+
+sol;
+
+To create a user named kareem with a non-interactive shell on App Server 3, you can use the following command:
+sudo useradd -s /sbin/nologin kareem
+
+
+🔍 Explanation:
+- useradd: Creates a new user.
+- -s /sbin/nologin: Assigns a non-interactive shell, preventing login access.
+✅ Verification:
+After running the command, confirm the user was created and has the correct shell:
+getent passwd kareem
+
+
+You should see something like:
+kareem:x:1001:1001::/home/kareem:/sbin/nologin
+
+
+Let me know if you also need to set up permissions, groups, or automate this across multiple servers.
